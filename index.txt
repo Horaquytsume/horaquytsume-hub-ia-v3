@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Horaquytsume versão 3.0 — Acesso Protegido</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #15181e; --surface: #1e222b; --border: rgba(148,163,184,0.22);
+      --text: #e4e7ee; --muted: #b6c4d8; --accent: #6366f1; --accent-2: #06b6d4;
+      --ok: #10b981; --err: #f43f5e;
+    }
+
+    [data-theme="sepia"] {
+      --bg: #f4ede1; --surface: #fbf7ef; --border: rgba(74,58,40,0.18);
+      --text: #2d261e; --muted: #6e6050; --accent: #8b5a2b; --accent-2: #b07d4b;
+      --ok: #15803d; --err: #be123c;
+    }
+    [data-theme="sepia"] .v-badge { background: rgba(139,90,43,0.12); border-color: rgba(139,90,43,0.3); color: #6e4420; }
+    [data-theme="sepia"] .v-badge.ok { background: rgba(21,128,61,0.12); border-color: rgba(21,128,61,0.3); color: #166534; }
+    .lock-theme-row { display: flex; gap: 6px; justify-content: flex-end; margin-bottom: -4px; }
+    .lock-theme-btn {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 15%, rgba(99,102,241,0.22), transparent 45%),
+                  radial-gradient(circle at 82% 85%, rgba(6,182,212,0.18), transparent 45%), var(--bg);
+      color: var(--text); display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .vault-card {
+      width: 100%; max-width: 430px; background: var(--surface);
+      backdrop-filter: blur(18px); border: 1px solid var(--border); border-radius: 24px;
+      padding: 28px 24px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .vault-brand { display: flex; align-items: center; gap: 14px; }
+    .vault-logo {
+      width: 52px; height: 52px; border-radius: 16px; flex-shrink: 0;
+      border: 1px solid rgba(99,102,241,0.45); box-shadow: 0 8px 22px rgba(99,102,241,0.28);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    }
+    .vault-title { margin: 0; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.28; }
+    .vault-sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
+    .vault-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .v-badge {
+      font-size: 0.7rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: rgba(99,102,241,0.14); border: 1px solid rgba(99,102,241,0.34); color: #c7d2fe;
+    }
+    .v-badge.ok { background: rgba(16,185,129,0.13); border-color: rgba(16,185,129,0.34); color: #6ee7b7; }
+    .vault-desc { margin: 0; font-size: 0.94rem; line-height: 1.65; color: var(--text); opacity: 0.9; }
+    .vault-form { display: flex; flex-direction: column; gap: 11px; }
+    .field-wrap { position: relative; display: flex; align-items: center; }
+    .vault-input {
+      width: 100%; height: 46px; padding: 0 46px 0 14px; border-radius: 13px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 16px; font-weight: 600; letter-spacing: 0.03em; outline: none;
+    }
+    .vault-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,0.22); }
+    .eye-btn {
+      position: absolute; right: 8px; height: 32px; width: 32px; border: none; border-radius: 9px;
+      background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .remember-row { display: flex; align-items: center; gap: 9px; font-size: 0.86rem; line-height: 1.45; color: var(--muted); cursor: pointer; user-select: none; }
+    .vault-btn {
+      height: 46px; border: none; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+      font-size: 0.92rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 26px rgba(99,102,241,0.32);
+    }
+    .vault-btn:disabled { opacity: 0.65; cursor: wait; }
+    .vault-status { min-height: 20px; font-size: 0.79rem; font-weight: 600; line-height: 1.4; }
+    .vault-status.err { color: var(--err); }
+    .vault-status.ok { color: var(--ok); }
+    .vault-status.info { color: #93c5fd; }
+    .vault-foot { border-top: 1px dashed var(--border); padding-top: 12px; font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+    .vault-btn, .eye-btn, .remember-row { touch-action: manipulation; }
+    @media (max-width: 480px) {
+      html, body {
+        min-height: 100dvh;
+        padding: max(14px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
+      }
+      .vault-card {
+        padding: 20px 16px 18px;
+        border-radius: 20px;
+        gap: 13px;
+      }
+      .vault-logo { width: 44px; height: 44px; border-radius: 13px; font-size: 1.3rem; }
+      .vault-title { font-size: 1.24rem; }
+      .vault-desc { font-size: 0.94rem; line-height: 1.65; }
+      .vault-input { height: 48px; font-size: 16px; }
+      .vault-btn { height: 48px; font-size: 0.95rem; }
+      .eye-btn { width: 38px; height: 38px; right: 6px; }
+      .v-badge { font-size: 0.76rem; padding: 4px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="vault-card" role="main">
+    <div class="lock-theme-row"><button type="button" class="lock-theme-btn" onclick="document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('hub_theme','dark')">🌙 Noite</button><button type="button" class="lock-theme-btn" onclick="document.documentElement.setAttribute('data-theme','sepia');localStorage.setItem('hub_theme','sepia')">📜 Sépia</button></div>
+    <div class="vault-brand">
+      <span class="vault-logo" aria-hidden="true">🔐</span>
+      <div>
+        <h1 class="vault-title">Horaquytsume versão 3.0</h1>
+        <p class="vault-sub">Hub Protegido • Acesso Restrito</p>
+      </div>
+    </div>
+    <div class="vault-badges">
+      <span class="v-badge ok">🔐 AES-256-GCM</span>
+      <span class="v-badge">🛡️ PBKDF2-SHA256 (310k)</span>
+      <span class="v-badge">📦 Zero Texto Puro</span>
+    </div>
+    <p class="vault-desc">
+      O código, as <strong>108 APIs</strong>, os <strong>342 prompts</strong>, as <strong>12 combinações</strong> e a auditoria global estão criptografados. Digite sua chave de acesso para descriptografar localmente no navegador.
+    </p>
+    <form id="vaultForm" class="vault-form" autocomplete="off">
+      <div class="field-wrap">
+        <input id="vaultKey" class="vault-input" type="password" placeholder="Digite sua chave de acesso..." autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" required autofocus />
+        <button id="btnEye" class="eye-btn" type="button" aria-label="Mostrar ou ocultar chave">👁️</button>
+      </div>
+      <label class="remember-row">
+        <input id="vaultSession" type="checkbox" checked />
+        <span>Manter desbloqueado enquanto esta aba estiver aberta</span>
+      </label>
+      <button id="vaultSubmit" class="vault-btn" type="submit">🔓 Desbloquear Hub</button>
+      <div id="vaultStatus" class="vault-status" aria-live="polite"></div>
+    </form>
+    <div class="vault-foot">
+      Descriptografia 100% local via Web Crypto API. A chave nunca sai do seu dispositivo.
+    </div>
+  </main>
+  <script>
+    (function () {
+      const SESSION_KEY = 'hq_v3_unlocked_pass';
+      let failedAttempts = 0;
+      let cachedMeta = null;
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function gunzipBytes(bytes) {
+        const ds = new DecompressionStream('gzip');
+        const stream = new Blob([bytes]).stream().pipeThrough(ds);
+        const buf = await new Response(stream).arrayBuffer();
+        return new TextDecoder('utf-8').decode(buf);
+      }
+
+      async function loadMeta() {
+        if (cachedMeta) return cachedMeta;
+        const resp = await fetch('./vault.json', { cache: 'no-store' });
+        if (!resp.ok) throw new Error('Falha ao carregar o cofre criptografado (vault.json).');
+        cachedMeta = await resp.json();
+        return cachedMeta;
+      }
+
+      async function decryptVault(passphrase) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('Web Crypto indisponível. Abra via HTTPS (GitHub Pages) ou localhost.');
+        }
+        const meta = await loadMeta();
+        const enc = new TextEncoder();
+        const keyMat = await crypto.subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+        const aesKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64ToBytes(meta.salt), iterations: meta.iter, hash: 'SHA-256' },
+          keyMat, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+        );
+        const plainGzip = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(meta.iv) }, aesKey, b64ToBytes(meta.data)
+        );
+        return await gunzipBytes(new Uint8Array(plainGzip));
+      }
+
+      function setStatus(msg, cls) {
+        const el = document.getElementById('vaultStatus');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'vault-status ' + (cls || '');
+      }
+
+      async function tryUnlock(passphrase, saveSession) {
+        const btn = document.getElementById('vaultSubmit');
+        btn.disabled = true;
+        setStatus('Validando chave e descriptografando AES-256-GCM...', 'info');
+        try {
+          const html = await decryptVault(passphrase);
+          if (saveSession) { try { sessionStorage.setItem(SESSION_KEY, passphrase); } catch (e) {} }
+          setStatus('Acesso liberado! Carregando Horaquytsume 3.0...', 'ok');
+          document.open();
+          document.write(html);
+          document.close();
+        } catch (err) {
+          failedAttempts++;
+          const waitMs = Math.min(failedAttempts * 800, 4000);
+          const customErr = err && err.message && (err.message.includes('HTTPS') || err.message.includes('vault.json'));
+          setStatus(customErr ? err.message : 'Chave incorreta. Tente novamente.', 'err');
+          try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+          setTimeout(() => { btn.disabled = false; }, customErr ? 300 : waitMs);
+        }
+      }
+
+      document.getElementById('btnEye').addEventListener('click', function () {
+        const inp = document.getElementById('vaultKey');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+      document.getElementById('vaultForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const pass = document.getElementById('vaultKey').value.trim();
+        const save = document.getElementById('vaultSession').checked;
+        if (pass) tryUnlock(pass, save);
+      });
+      document.addEventListener('contextmenu', function (e) { if (!e.target || !['INPUT','TEXTAREA'].includes(e.target.tagName)) e.preventDefault(); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && ['u', 's'].includes((e.key || '').toLowerCase())) e.preventDefault();
+      });
+      try {
+        const cached = sessionStorage.getItem(SESSION_KEY);
+        if (cached) tryUnlock(cached, false);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
