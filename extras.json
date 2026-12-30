@@ -1,0 +1,43 @@
+{
+  "version": "3.6",
+  "counters": [
+    ["344 Prompts", "345 Prompts"],
+    ["344 prompts", "345 prompts"],
+    ["14 receitas API + Prompt", "15 receitas API + Prompt"],
+    ["14 Combinações", "15 Combinações"],
+    ["14 combinações", "15 combinações"]
+  ],
+  "combos": [
+    {
+      "id": "combo-code-video-claude",
+      "tag": "Conteúdo & Estudos",
+      "badge": "🎞️ Vídeo em Código",
+      "title": "Animações & Vídeos 100% em Código (8 Fontes Grátis)",
+      "apiId": "claude",
+      "altApiId": "gemini",
+      "promptId": "p-345",
+      "why": "Em vez de pagar por geradores de vídeo, o Claude escreve o filme inteiro em código (SVG, Canvas, Three.js, p5.js) expondo window.renderAt(t) para exportar em MP4 via Chrome headless + ffmpeg. Reúne 8 fontes grátis verificadas no GitHub: lemo-opuscar (99 estilos), mg-styles-15 (15 estilos MIT), ClaudeAnimationBase (31 emoções), opus-video-prompts, pdoom-video (Three.js 4K60), PDoomVideo (p5.js), awesome-opus5-5-videos (703 prompts) e awesome-claude-5-5-videos (597 casos).",
+      "gain": "Substitui animações simples por motion graphics cinematográficos, explainers e videoclipes determinísticos com custo zero de API de vídeo.",
+      "steps": [
+        "Escolha um estilo nas 8 fontes grátis abaixo (ex.: lemo-opuscar com 99 estilos ou mg-styles-15 com 15 estilos MIT).",
+        "Clique em 'Usar Prompt' para gerar o HTML com window.renderAt(t) e prévia ao vivo no navegador.",
+        "Rode o comando Chrome headless + ffmpeg gerado para exportar o MP4 final em 1080p60 ou 4K60."
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "p-345",
+      "catIdx": 8,
+      "category": "Design, Vídeo, Áudio & Criatividade",
+      "isGithubCurated": true,
+      "title": "Vídeo & Motion Graphics 100% em Código (Claude + 8 Fontes Grátis)",
+      "description": "Gera animações, explainers, reels 9:16 e videoclipes inteiros em código (SVG, Canvas, Three.js, p5.js + áudio procedural) usando renderização determinística window.renderAt(t) + Chrome headless + ffmpeg, sem pagar API de vídeo.",
+      "recommendedAis": ["claude", "gemini", "gpt", "deepseek"],
+      "template": "Atue como diretor de motion design e engenheiro criativo especialista em vídeos gerados por código (inspirado nos repositórios lemomo-ai/lemo-opuscar, Vincentwei1021/mg-styles-15, JohnHeibel/ClaudeAnimationBase, mexicat/pdoom-video, JohnHeibel/PDoomVideo, joeseesun/opus-video-prompts, yihui-dev/awesome-opus5-5-videos e athemeroy/awesome-claude-5-5-videos).\n\nCrie uma animação completa em um único arquivo HTML usando [TECNOLOGIA_EX_CANVAS_SVG_THREEJS_OU_P5JS] no estilo [ESTILO_EX_ISOMETRICO_25D_CYBERPUNK_HUD_LINE_BOIL_OU_GLASSMORPHISM] para o tema [TEMA_DO_VIDEO], formato [16:9_OU_9:16] e duração de [DURACAO_EM_SEGUNDOS] segundos.\n\nRegras obrigatórias:\n1) Exponha uma função determinística window.renderAt(t) que desenha exatamente o quadro no instante t em segundos (permitindo captura limpa quadro a quadro via Chrome headless + ffmpeg);\n2) Crie transições contínuas entre cenas, tipografia cinética nítida, profundidade e ritmo sincronizado (proibido bonecos palito simples ou cortes secos);\n3) Inclua controles Play/Pause, barra de tempo e seletor de resolução para prévia ao vivo no navegador;\n4) Ao final, forneça o comando exato de Node/Chrome headless + ffmpeg para exportar o arquivo MP4 em 1080p60.",
+      "sourceRepo": "lemomo-ai/lemo-opuscar",
+      "sourceUrl": "https://github.com/lemomo-ai/lemo-opuscar"
+    }
+  ],
+  "extraSectionHtml": "<div class=\"combo-card\" style=\"margin-top:14px;border-color:var(--accent);background:var(--bg-surface);\"><div style=\"display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;\"><h3 class=\"card-title\" style=\"margin:0;\">🎞️ 8 Fontes Grátis no GitHub: Vídeos &amp; Animações em Código</h3><span class=\"badge badge-accent\">100% Verificadas</span></div><p class=\"card-desc\" style=\"margin:6px 0 10px;\">Todas geram animações direto em código (SVG, Canvas, Three.js, p5.js) usando <code>window.renderAt(t)</code> + Chrome headless + <code>ffmpeg</code>, sem pagar geradores de vídeo:</p><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;\"><a href=\"https://github.com/lemomo-ai/lemo-opuscar\" target=\"_blank\" rel=\"noopener\" class=\"btn-secondary\" style=\"text-align:left;height:auto;padding:10px 12px;display:block;\"><strong>1. lemo-opuscar</strong><br><span style=\"font-size:0.78rem;opacity:0.85;\">99 estilos prontos + STYLE.md e skill Claude Code</span></a><a href=\"https://github.com/Vincentwei1021/mg-styles-15\" target=\"_blank\" rel=\"noopener\" class=\"btn-secondary\" style=\"text-align:left;height:auto;padding:10px 12px;display:block;\"><strong>2. mg-styles-15</strong><br><span style=\"font-size:0.78rem;opacity:0.85;\">15 estilos motion design (MIT) + prompt e áudio</span></a><a href=\"https://github.com/JohnHeibel/ClaudeAnimationBase\" target=\"_blank\" rel=\"noopener\" class=\"btn-secondary\" style=\"text-align:left;height:auto;padding:10px 12px;display:block;\"><strong>3. ClaudeAnimationBase</strong><br><span style=\"font-size:0.78rem;opacity:0.85;\">Desenhos à mão (p5.js) + 31 emoções atuadas</span></a><a href=\"https://github.com/joeseesun/opus-video-prompts\" target=\"_blank\" rel=\"noopener\" class=\"btn-secondary\" style=\"text-align:left;height:auto;padding:10px 12px;display:block;\"><strong>4. opus-video-prompts</strong><br><span style=\"font-size:0.78rem;opacity:0.85;\">Prompts prontos e exemplos de vídeo em código</span></a><a href=\"https://github.com/mexicat/pdoom-video\" target=\"_blank\" rel=\"noopener\" class=\"btn-secondary\" style=\"text-align:left;height:auto;padding:10px 12px;display:block;\"><strong>5. pdoom-video</strong><br><span style=\"font-size:0.78rem;opacity:0.85;\">Videoclipe 100% código (Three.js 4K60)</span></a><a href=\"https://github.com/JohnHeibel/PDoomVideo\" target=\"_blank\" rel=\"noopener\" class=\"btn-secondary\" style=\"text-align:left;height:auto;padding:10px 12px;display:block;\"><strong>6. PDoomVideo</strong><br><span style=\"font-size:0.78rem;opacity:0.85;\">Videoclipe em 9 capítulos (p5.js + p5.brush)</span></a><a href=\"https://github.com/yihui-dev/awesome-opus5-5-videos\" target=\"_blank\" rel=\"noopener\" class=\"btn-secondary\" style=\"text-align:left;height:auto;padding:10px 12px;display:block;\"><strong>7. awesome-opus5-5-videos</strong><br><span style=\"font-size:0.78rem;opacity:0.85;\">703 prompts + 418 remakes ao vivo</span></a><a href=\"https://github.com/athemeroy/awesome-claude-5-5-videos\" target=\"_blank\" rel=\"noopener\" class=\"btn-secondary\" style=\"text-align:left;height:auto;padding:10px 12px;display:block;\"><strong>8. awesome-claude-5-5-videos</strong><br><span style=\"font-size:0.78rem;opacity:0.85;\">597 casos verificados + benchmarks de custo</span></a></div></div>"
+}
