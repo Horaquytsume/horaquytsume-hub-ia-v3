@@ -1,4 +1,4 @@
-const CACHE_NAME = 'horaquytsume-v3-pwa-4';
+const CACHE_NAME = 'horaquytsume-v3-pwa-5';
 const CORE_ASSETS = [
   './',
   './index.html',
